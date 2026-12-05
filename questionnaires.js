@@ -1,4 +1,4 @@
-// Définition des 4 questionnaires + bloc de questions communes "Top 5"
+// Définition des 5 questionnaires + bloc de questions communes "Top 5"
 // Types de champs supportés : text, email, number, date, textarea,
 // select, select_other (select + champ "précisez"), radio, checkbox (multi)
 
@@ -388,6 +388,97 @@ const QUESTIONNAIRES = [
         ]
       },
       BIG5
+    ]
+  },
+
+  // =========================================================
+  // 5. ENSEIGNANTS ET ÉQUIPES ÉDUCATIVES
+  // =========================================================
+  {
+    id: "enseignants",
+    title: "Enseignants et équipes éducatives",
+    description: "Pour les enseignants, directeurs et chefs d'établissement, CPE, AESH, psychologues de l'Éducation nationale, infirmiers et médecins scolaires.",
+    color: "#2BB673",
+    sections: [
+      {
+        title: "À propos de vous",
+        questions: [
+          { id: "email", label: "Votre adresse e-mail (facultatif)", type: "email" },
+          { id: "ville_academie", label: "Ville / académie d'exercice", type: "text" },
+          { id: "fonction_education", label: "Votre fonction", type: "select_other", options: ["Enseignant(e) du 1er degré (maternelle, élémentaire)", "Enseignant(e) du 2nd degré (collège, lycée)", "Enseignant(e) spécialisé(e) (ULIS, SEGPA, UEMA / UEEA, RASED)", "Directeur / directrice d'école ou chef d'établissement", "Conseiller(ère) principal(e) d'éducation (CPE)", "AESH", "Psychologue de l'Éducation nationale", "Infirmier(ère) ou médecin scolaire"] },
+          { id: "type_etablissement", label: "Type d'établissement", type: "select_other", options: ["École maternelle / élémentaire publique", "Collège / lycée public", "Établissement privé sous contrat", "Établissement hors contrat", "Établissement médico-social (IME, ITEP...)"] },
+          { id: "annees_experience", label: "Nombre d'années d'expérience", type: "number" }
+        ]
+      },
+      {
+        title: "Vos élèves",
+        questions: [
+          { id: "nb_eleves_tnd", label: "Combien d'élèves présentant (ou semblant présenter) un trouble du neurodéveloppement accompagnez-vous cette année ?", type: "select", options: ["Aucun", "1 à 2", "3 à 5", "6 à 10", "Plus de 10"] },
+          { id: "troubles_frequents", label: "Quels troubles rencontrez-vous le plus souvent ?", type: "checkbox", options: ["TDAH", "TSA", "Dys (dyslexie, dyspraxie, dyscalculie...)", "HPI", "Troubles suspectés mais non diagnostiqués", "Autre"] },
+          { id: "part_eleves_dispositif", label: "Parmi ces élèves, combien bénéficient d'un dispositif (PAP, PPS, PAI, notification MDPH, AESH) ?", type: "radio", options: ["Tous ou presque", "Plus de la moitié", "Moins de la moitié", "Aucun", "Je ne sais pas"] },
+          { id: "principale_difficulte_eleves", label: "Quelle est aujourd'hui la principale difficulté de ces élèves en classe ?", type: "textarea" }
+        ]
+      },
+      {
+        title: "Sensibilisation et formation",
+        questions: [
+          { id: "sensibilite_neurodiversite", label: "Comment évalueriez-vous votre sensibilité et votre connaissance du sujet de la neurodiversité ?", type: "radio", options: ["Très bonne", "Bonne", "Moyenne", "Faible"] },
+          { id: "formation_recue", label: "Avez-vous été formé(e) aux troubles du neurodéveloppement ?", type: "checkbox", options: ["Oui, en formation initiale", "Oui, en formation continue", "Oui, de ma propre initiative (lectures, MOOC, associations...)", "Non, jamais"] },
+          { id: "formations_souhaitees", label: "Sur quels sujets aimeriez-vous être formé(e) ?", type: "checkbox", options: ["Repérage des premiers signes", "Adaptations pédagogiques concrètes", "Gestion des comportements et des crises", "Évaluation et aménagements d'examens", "Outils numériques et matériel adapté", "Communication avec les familles", "Travail en binôme avec l'AESH", "Démarches administratives (PAP, PPS, MDPH)", "Autre"] },
+          { id: "format_formation", label: "Sous quel format ?", type: "checkbox", options: ["Sensibilisation courte (1 à 2 h)", "Journée de formation", "Ateliers pratiques / études de cas", "Formation en ligne", "Accompagnement en classe par un professionnel", "Analyse de pratiques entre pairs"] }
+        ]
+      },
+      {
+        title: "Repérage",
+        questions: [
+          { id: "reperage_signes", label: "Vous arrive-t-il de repérer chez un élève des signes pouvant évoquer un trouble du neurodéveloppement ?", type: "radio", options: ["Souvent", "Parfois", "Rarement", "Jamais"] },
+          { id: "reaction_reperage", label: "Lorsque c'est le cas, que faites-vous ? Vers qui vous tournez-vous ?", type: "textarea" },
+          { id: "legitimite_parler_parents", label: "Vous sentez-vous légitime et outillé(e) pour en parler aux parents ?", type: "radio", options: ["Oui", "Plutôt oui", "Plutôt non", "Non"] }
+        ]
+      },
+      {
+        title: "En classe : difficultés et aménagements",
+        questions: [
+          { id: "difficultes_accompagnement", label: "Quelles sont les principales difficultés que vous rencontrez dans l'accompagnement de ces élèves ?", type: "checkbox", options: ["Effectifs trop chargés", "Manque de temps", "Manque de formation", "Absence d'AESH ou AESH trop peu présent(e)", "Comportements difficiles à gérer", "Manque de matériel adapté", "Délais de la MDPH", "Peu d'informations sur les besoins de l'élève", "Relations avec les familles", "Manque de soutien de la hiérarchie", "Autre"] },
+          { id: "amenagements_frequents", label: "Quels aménagements mettez-vous en place le plus souvent ?", type: "textarea" },
+          { id: "outils_manquants", label: "Quels outils ou ressources vous manquent le plus ?", type: "textarea" }
+        ]
+      },
+      {
+        title: "Si vous êtes AESH",
+        questions: [
+          { id: "aesh_nb_eleves", label: "Combien d'élèves accompagnez-vous, et dans combien d'établissements ?", type: "text" },
+          { id: "aesh_besoins", label: "De quoi auriez-vous le plus besoin pour mieux exercer (formation, temps de concertation avec l'enseignant, lien avec la famille, reconnaissance...) ?", type: "textarea" }
+        ]
+      },
+      {
+        title: "Coordination avec les familles et les soignants",
+        questions: [
+          { id: "echanges_familles", label: "Comment qualifieriez-vous vos échanges avec les familles de ces élèves ?", type: "radio", options: ["Très bons", "Plutôt bons", "Plutôt difficiles", "Très difficiles", "Quasi inexistants"] },
+          { id: "lien_soignants", label: "Êtes-vous en lien avec les professionnels qui suivent l'élève (orthophoniste, psychologue, pédopsychiatre, ergothérapeute...) ?", type: "radio", options: ["Oui, régulièrement", "Parfois", "Rarement", "Jamais"] },
+          { id: "equipes_suivi_suffisantes", label: "Les équipes éducatives et équipes de suivi de scolarisation (ESS) vous semblent-elles suffisantes ?", type: "radio", options: ["Oui", "Partiellement", "Non", "Je n'y participe pas"] },
+          { id: "faciliter_coordination", label: "Qu'est-ce qui faciliterait la coordination entre l'école, la famille et les soignants ?", type: "textarea" }
+        ]
+      },
+      {
+        title: "Maison de la Neurodiversité",
+        questions: [
+          { id: "besoin_structure_centralisee", label: "Pensez-vous qu'une structure centralisant l'ensemble de ces démarches (Maison de la Neurodiversité) répondrait à un réel besoin, pour les élèves comme pour les équipes éducatives ?", type: "radio", options: ["Oui, certainement", "Oui, peut-être", "Non", "Je ne sais pas"] },
+          { id: "services_utiles_education", label: "Quels services vous seraient utiles en tant que professionnel(le) de l'éducation ?", type: "checkbox", options: ["Formations et sensibilisation", "Ressources pédagogiques prêtes à l'emploi", "Ligne d'appui / conseil auprès d'un professionnel", "Intervention d'un professionnel en classe ou dans l'établissement", "Orientation des familles vers un diagnostic et un suivi", "Aide à la rédaction des PAP / PPS", "Groupes d'échange entre enseignants", "Autre"] },
+          { id: "orienter_familles_maison", label: "Seriez-vous prêt(e) à orienter des familles vers une Maison de la Neurodiversité ?", type: "radio", options: ["Oui", "Non", "Peut-être"] },
+          { id: "financement_formation", label: "Des formations ou un accompagnement proposés par la Maison pourraient-ils être financés ?", type: "radio", options: ["Oui, par l'établissement", "Oui, via la formation continue", "Oui, à titre personnel", "Non", "Je ne sais pas"] }
+        ]
+      },
+      {
+        title: "Les 5 questions essentielles",
+        questions: [
+          { id: "big5_parcours", label: "Racontez-nous une situation marquante avec un élève neuroatypique (ce qui a fonctionné, ce qui a manqué...)", type: "textarea" },
+          { id: "big5_difficulte", label: "Quelle a été votre plus grande difficulté ?", type: "textarea" },
+          { id: "big5_manque", label: "Qu'est-ce qui vous a le plus manqué jusqu'ici ?", type: "textarea" },
+          { id: "big5_temps_hebdo", label: "Combien de temps consacrez-vous, approximativement, chaque semaine à ces élèves en plus de la classe (préparation, échanges, réunions) ?", type: "text" },
+          { id: "big5_service_parfait", label: "Si vous pouviez créer le service parfait pour vous et vos élèves, à quoi ressemblerait-il ?", type: "textarea" }
+        ]
+      }
     ]
   }
 ];
